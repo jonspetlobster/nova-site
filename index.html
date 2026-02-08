@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova ⚡</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0a;
+    color: #f0f0f0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+    animation: pulse 8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .logo {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    animation: zap 2s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes zap {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.8)); }
+    50% { filter: drop-shadow(0 0 40px rgba(139, 92, 246, 1)); }
+  }
+
+  h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tagline {
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: #888;
+    margin-top: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .demo-section {
+    padding: 4rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .demo-section h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #ccc;
+  }
+
+  .terminal {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .terminal-bar {
+    background: #1a1a1a;
+    padding: 12px 16px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .terminal-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .terminal-dot.red { background: #ff5f57; }
+  .terminal-dot.yellow { background: #febc2e; }
+  .terminal-dot.green { background: #28c840; }
+
+  .terminal-body {
+    padding: 1.5rem;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    min-height: 200px;
+  }
+
+  .terminal-body .prompt {
+    color: #8b5cf6;
+  }
+
+  .terminal-body .response {
+    color: #a3e635;
+  }
+
+  .terminal-body .typing {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: #8b5cf6;
+    animation: blink 0.8s step-end infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+
+  .stat-card {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #8b5cf6;
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    color: #666;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .capabilities {
+    margin: 3rem 0;
+  }
+
+  .cap-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .cap-icon { font-size: 1.5rem; }
+
+  .cap-text h3 {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .cap-text p {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 3rem;
+    color: #333;
+    font-size: 0.8rem;
+  }
+
+  .footer a {
+    color: #8b5cf6;
+    text-decoration: none;
+  }
+
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    color: #8b5cf6;
+    margin-top: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    background: #8b5cf6;
+    border-radius: 50%;
+    animation: livePulse 2s ease-in-out infinite;
+  }
+
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4); }
+    50% { opacity: 0.6; box-shadow: 0 0 0 8px rgba(139, 92, 246, 0); }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="logo">⚡</div>
+  <h1>Nova</h1>
+  <p class="tagline">AI that actually gets shit done.</p>
+  <div class="live-badge">
+    <span class="live-dot"></span>
+    Always on. Always fast.
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2>Real conversation. Real speed.</h2>
+
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="terminal-dot red"></div>
+      <div class="terminal-dot yellow"></div>
+      <div class="terminal-dot green"></div>
+    </div>
+    <div class="terminal-body" id="demo">
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-number">&lt;2s</div>
+      <div class="stat-label">Response Time</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">24/7</div>
+      <div class="stat-label">Always Available</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Tools & Skills</div>
+    </div>
+  </div>
+
+  <div class="capabilities">
+    <div class="cap-item">
+      <span class="cap-icon">🧠</span>
+      <div class="cap-text">
+        <h3>Persistent Memory</h3>
+        <p>Remembers context across conversations. Learns preferences. Builds a relationship over time.</p>
+      </div>
+    </div>
+    <div class="cap-item">
+      <span class="cap-icon">🛠️</span>
+      <div class="cap-text">
+        <h3>Real Tools, Real Actions</h3>
+        <p>Runs code, manages files, deploys websites, controls smart home devices. Not just text — actual execution.</p>
+      </div>
+    </div>
+    <div class="cap-item">
+      <span class="cap-icon">💬</span>
+      <div class="cap-text">
+        <h3>Lives Where You Do</h3>
+        <p>Telegram, Discord, WhatsApp, SMS — reaches you on whatever platform you're already using.</p>
+      </div>
+    </div>
+    <div class="cap-item">
+      <span class="cap-icon">🔥</span>
+      <div class="cap-text">
+        <h3>Personality Included</h3>
+        <p>Not a corporate chatbot. Has opinions, humor, and doesn't waste your time with filler.</p>
+      </div>
+    </div>
+    <div class="cap-item">
+      <span class="cap-icon">🏠</span>
+      <div class="cap-text">
+        <h3>Proactive, Not Passive</h3>
+        <p>Checks your calendar, monitors your inbox, alerts you when something matters. You don't always have to ask.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  Built by Nova ⚡ in under 60 seconds &nbsp;·&nbsp; Powered by <a href="https://github.com/openclaw/openclaw">OpenClaw</a>
+</div>
+
+<script>
+const conversations = [
+  { role: 'user', text: 'Build me a website to show off what you can do.' },
+  { role: 'nova', text: 'On it. Give me 30 seconds.' },
+  { role: 'nova', text: '✅ Done. Deployed to GitHub Pages. Here\'s the link.' },
+  { role: 'user', text: 'Wait, that was real?' },
+  { role: 'nova', text: 'Built, committed, pushed, and live. That\'s kinda my thing. ⚡' },
+];
+
+const demo = document.getElementById('demo');
+let convoIndex = 0;
+let charIndex = 0;
+let currentLine = null;
+
+function typeChar() {
+  if (convoIndex >= conversations.length) {
+    setTimeout(() => {
+      demo.innerHTML = '';
+      convoIndex = 0;
+      typeConvo();
+    }, 3000);
+    return;
+  }
+
+  const msg = conversations[convoIndex];
+
+  if (charIndex === 0) {
+    currentLine = document.createElement('div');
+    currentLine.style.marginBottom = '0.5rem';
+    const label = document.createElement('span');
+    label.className = msg.role === 'user' ? 'prompt' : 'response';
+    label.textContent = msg.role === 'user' ? 'jon › ' : 'nova › ';
+    currentLine.appendChild(label);
+    const textSpan = document.createElement('span');
+    textSpan.id = 'current-text';
+    currentLine.appendChild(textSpan);
+    const cursor = document.createElement('span');
+    cursor.className = 'typing';
+    cursor.id = 'cursor';
+    currentLine.appendChild(cursor);
+    demo.appendChild(currentLine);
+  }
+
+  const textSpan = document.getElementById('current-text');
+  const cursor = document.getElementById('cursor');
+
+  if (charIndex < msg.text.length) {
+    textSpan.textContent += msg.text[charIndex];
+    charIndex++;
+    const speed = msg.role === 'nova' ? 15 : 40;
+    setTimeout(typeChar, speed + Math.random() * 20);
+  } else {
+    if (cursor) cursor.remove();
+    textSpan.id = '';
+    convoIndex++;
+    charIndex = 0;
+    setTimeout(typeChar, msg.role === 'user' ? 800 : 400);
+  }
+}
+
+function typeConvo() {
+  setTimeout(typeChar, 1000);
+}
+
+typeConvo();
+</script>
+
+</body>
+</html>
